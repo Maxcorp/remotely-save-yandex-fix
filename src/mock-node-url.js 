@@ -1,0 +1,5 @@
+const url = require(require("path").resolve(__dirname, "../node_modules/url/url.js"));
+module.exports = { ...url };
+module.exports.fileURLToPath = (u) => {
+  return typeof u === "string" ? u.replace(/^file:\/\//, "") : u.href.replace(/^file:\/\//, "");
+};
